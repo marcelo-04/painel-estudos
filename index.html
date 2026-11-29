@@ -13,32 +13,31 @@
     <div class="container">
         <h1>Painel de Estudos do Marcelo</h1>
         
-        <input type="text" 
-                id="tarefa" 
-                placeholder="Digite sua tarefa">
+        <input type="text"
+       id="tarefa"
+       placeholder="Digite sua tarefa">
 
-        <select name="" id="categoria">
-                <option value="CCNA">CCNA</option>
-                <option value="CONCURSO">CONCURSO</option>
-                <option value="INGLES">INGLES</option>
-                <option value="OUTROS">OUTROS</option>
+        <select id="categoria">
 
-            </select>
+            <option value="CCNA">CCNA</option>
+            <option value="CONCURSO">CONCURSO</option>
+            <option value="INGLES">INGLÊS</option>
+            <option value="OUTROS">OUTROS</option>
+
+        </select>
+
         <button onclick="AdicionarTarefa()">
             Adicionar
         </button>
 
         <ul id="listaTarefas">
-            <li>Estudar VLAN</li>
-            <li>Fazer 20 questões de Português</li>
+
         </ul>
 
-        <ol>
-            <li>CCNA</li>
-            <li>CONCURSO</li>
-            <li>INGLES</li>
-            <p>Outros Tarefas para acrescentar...</p>
-        </ol>
+        <p>
+            Organize seus estudos de CCNA, Concurso, Inglês e Outros.
+        </p>
+
     </div>
 
     <script src="script.js"></script>

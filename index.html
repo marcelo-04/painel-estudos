@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Estudos</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>Painel de Estudos do Marcelo</h1>
+        
+        <input type="text" 
+                id="tarefa" 
+                placeholder="Digite sua tarefa">
+
+        <select name="" id="categoria">
+                <option value="CCNA">CCNA</option>
+                <option value="CONCURSO">CONCURSO</option>
+                <option value="INGLÊS">INGLÊS</option>
+                <option value="OUTROS">OUTROS</option>
+
+            </select>
+        <button onclick="AdicionarTarefa()">
+            Adicionar
+        </button>
+
+        <ul id="listaTarefas">
+            <li>Estudar VLAN</li>
+            <li>Fazer 20 questões de Português</li>
+        </ul>
+
+        <ol>
+            <li>CCNA</li>
+            <li>CONCURSO</li>
+            <li>INGLÊS</li>
+            <p>Outros Tarefas para acrescentar...</p>
+        </ol>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

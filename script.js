@@ -25,7 +25,8 @@ function AdicionarTarefa() {
     let novaTarefa = {
 
         categoria: categoria,
-        descricao: tarefa
+        descricao: tarefa,
+        concluida: false
 
     };
 
@@ -52,10 +53,15 @@ function carregarTarefas() {
     for (let i = 0; i < tarefas.length; i++) {
 
         lista.innerHTML +=
-            "<li>["
+
+            "<li>"
+            + (tarefas[i].concluida ? "✅ " : "☐ ")
+            + "["
             + tarefas[i].categoria
             + "] "
             + tarefas[i].descricao
+            + " <button onclick='ConcluirTarefa(" + i + ")'>Concluir</button>"
+            + " <button onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
             + "</li>";
 
     }
@@ -82,6 +88,24 @@ function lerTeste() {
 
     alert(valor);
 
+}
+
+function ExcluirTarefa(indice){
+
+    tarefas.splice(indice, 1);
+
+    localStorage.setItem("tarefas", JSON.stringify(tarefas)
+    );
+    carregarTarefas();
+}
+
+function ConcluirTarefa(indice){
+
+    tarefas[indice].concluida = true;
+
+    localStorage.setItem("tarefas", JSON.stringify(tarefas)
+    );
+    carregarTarefas();
 }
 
 /* Carrega as tarefas ao abrir a página */

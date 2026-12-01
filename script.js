@@ -1,7 +1,5 @@
 /* script.js */
 
-/* script.js */
-
 let tarefas =
 JSON.parse(
     localStorage.getItem("tarefas")

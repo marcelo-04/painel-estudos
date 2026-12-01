@@ -54,7 +54,9 @@ function carregarTarefas() {
 
         lista.innerHTML +=
 
-            "<li>"
+            "<li class='" +
+             (tarefas[i].concluida ? "concluida" : "")
+            + "'>"
             + (tarefas[i].concluida ? "✅ " : "☐ ")
             + "["
             + tarefas[i].categoria

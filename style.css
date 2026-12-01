@@ -25,4 +25,10 @@ h1 {
     color: #0d6efd;
             
 }
+
+.concluida{
+    color: green;
+    text-decoration: line-through;
+    font-weight: bold;
+}
     

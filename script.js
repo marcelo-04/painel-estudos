@@ -45,10 +45,20 @@ function carregarTarefas() {
 
     let lista =
     document.getElementById("listaTarefas");
-
+    
     lista.innerHTML = "";
 
+    let filtro = document.getElementById("filtroCategoria").value;
+
+
     for (let i = 0; i < tarefas.length; i++) {
+
+        if (
+            filtro !== "TODOS" &&
+            tarefas[i].categoria !== filtro
+        ) {
+            continue;
+        }
 
         lista.innerHTML +=
 
@@ -114,8 +124,8 @@ function AtualizarEstatisticas() {
     let total = tarefas.length;
     let concluidas = 0;
 
-    for(let i = 0; i < tarefas.length; i++) {
-        if(tarefas[i].concluida) {
+    for (let i = 0; i < tarefas.length; i++) {
+        if (tarefas[i].concluida) {
             concluidas++;
         }
     }

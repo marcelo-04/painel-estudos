@@ -17,12 +17,13 @@
        id="tarefa"
        placeholder="Digite sua tarefa">
 
-        <select id="categoria">
+        <select id="filtroCategoria" onchange="carregarTarefas()">
 
+            <option value="TODOS">TODOS</option>
             <option value="CCNA">CCNA</option>
             <option value="CONCURSO">CONCURSO</option>
             <option value="INGLES">INGLÊS</option>
-             <option value="PROGRAMACAO">PROGRAMAÇÂO</option>
+            <option value="PROGRAMACAO">PROGRAMAÇÂO</option>
             <option value="OUTROS">OUTROS</option>
 
         </select>

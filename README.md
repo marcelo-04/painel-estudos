@@ -1,25 +1,52 @@
 # 📚 Painel de Estudos
 
-Painel de estudos desenvolvido para organizar atividades de:
+Aplicação web desenvolvida para auxiliar na organização e acompanhamento dos estudos de:
 
 - CCNA
 - Concurso
 - Inglês
-- Outros estudos
+- Programação
+- Outros
 
 ## 🚀 Funcionalidades
 
 ✅ Adicionar tarefas
 
-✅ Categorizar tarefas
-
-✅ Salvar tarefas no navegador (LocalStorage)
+✅ Excluir tarefas
 
 ✅ Marcar tarefas como concluídas
 
-✅ Excluir tarefas
+✅ Categorizar tarefas
 
-✅ Carregar tarefas automaticamente após atualizar a página
+✅ Filtro por categoria
+
+✅ Estatísticas em tempo real
+
+✅ Barra de progresso de conclusão
+
+✅ Tema Claro/Escuro
+
+✅ Persistência de dados com LocalStorage
+
+✅ Persistência do tema selecionado
+
+## 📊 Funcionalidades do Dashboard
+
+O sistema calcula automaticamente:
+
+- Total de tarefas
+- Tarefas concluídas
+- Tarefas pendentes
+- Percentual de progresso
+
+Exemplo:
+
+```text
+Total: 10
+Concluídas: 7
+Pendentes: 3
+Progresso: 70%
+```
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -32,26 +59,53 @@ Painel de estudos desenvolvido para organizar atividades de:
 
 ## 📂 Estrutura do Projeto
 
-## 📋 Como utilizar 
+```text
+painel-estudos/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-1. Abra o arquivo `index.html` 
-2. Digite uma tarefa 
-3. Escolha uma categoria 
-4. Clique em **Adicionar** 
-5. Utilize os botões **Concluir** e **Excluir** 
+## 🌙 Tema Escuro
 
-## 🔄 Versionamento 
+O sistema permite alternar entre tema claro e escuro.
 
-Projeto versionado com Git e hospedado no GitHub. 
+A preferência é armazenada automaticamente no navegador e restaurada ao abrir o projeto novamente.
 
-## 🚧 Melhorias Futuras 
+## 💾 Armazenamento
 
-- [ ] Melhorar aparência das tarefas concluídas 
-- [ ] Contador de tarefas 
-- [ ] Tema escuro 
-- [ ] GitHub Pages 
-- [ ] Banco de dados MySQL 
+Os dados são gravados utilizando LocalStorage.
 
-## 👨‍💻 Autor 
+As tarefas permanecem salvas mesmo após:
+
+- Atualizar a página
+- Fechar o navegador
+- Reiniciar o computador
+
+## 📋 Como Utilizar
+
+1. Digite uma tarefa.
+2. Escolha uma categoria.
+3. Clique em **Adicionar**.
+4. Utilize **Concluir** para finalizar uma tarefa.
+5. Utilize **Excluir** para remover uma tarefa.
+6. Utilize o filtro para visualizar categorias específicas.
+
+## 🚧 Melhorias Futuras
+
+- [ ] Busca de tarefas
+- [ ] Data de vencimento
+- [ ] Ordenação de tarefas
+- [ ] Exportação de dados
+- [ ] Integração com banco de dados MySQL
+- [ ] Hospedagem via GitHub Pages
+
+## 🔄 Versionamento
+
+Projeto versionado com Git e hospedado no GitHub.
+
+## 👨‍💻 Autor
 
 Marcelo Alves Nogueira

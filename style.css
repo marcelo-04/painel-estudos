@@ -27,7 +27,7 @@ h1 {
 }
 
 .concluida {
-    color: green;
+    color: #4caf50;
     text-decoration: line-through;
     font-weight: bold;
 }
@@ -46,6 +46,24 @@ button {
 button:hover {
     background-color: #0b5ed7;
 }
+
+.dark {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.dark .container {
+    background-color: #2d2d2d;
+}
+
+.dark input, .dark select {
+    background-color: #3a3a3a;
+    color:  white;
+    border:  1px solid #555;
+}
+
+
+
 
 
     

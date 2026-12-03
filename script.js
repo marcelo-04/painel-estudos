@@ -50,7 +50,6 @@ function carregarTarefas() {
 
     let filtro = document.getElementById("filtroCategoria").value;
 
-
     for (let i = 0; i < tarefas.length; i++) {
 
         if (
@@ -74,6 +73,7 @@ function carregarTarefas() {
             + " <button onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
             + "</li>";
     }
+
     AtualizarEstatisticas();
 
 }
@@ -138,6 +138,20 @@ function AtualizarEstatisticas() {
         + "<p>✅ Concluídas: " + concluidas + "</p>"
         + "<p>⏳ Pendentes: " + pendentes + "</p>";
 
+}
+
+function AlternarTema() {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("tema", "dark");
+    } else {
+        localStorage.setItem("tema", "light");
+    }
+}
+
+if (localStorage.getItem("tema") == "dark") {
+    document.body.classList.add("dark");
 }
 
 /* Carrega as tarefas ao abrir a página */

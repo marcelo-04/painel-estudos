@@ -141,6 +141,7 @@ function AtualizarEstatisticas() {
 }
 
 function AlternarTema() {
+
     document.body.classList.toggle("dark");
 
     if (document.body.classList.contains("dark")) {
@@ -148,12 +149,28 @@ function AlternarTema() {
     } else {
         localStorage.setItem("tema", "light");
     }
+    AtualizarBotaoTema();
 }
 
 if (localStorage.getItem("tema") == "dark") {
     document.body.classList.add("dark");
 }
 
+function AtualizarBotaoTema() {
+
+    let botao =
+    document.getElementById("btnTema");
+
+    if (document.body.classList.contains("dark")) {
+        botao.innerHTML = 
+        "☀️ Tema Claro";
+    } else {
+        botao.innerHTML = 
+        "🌙 Tema Escuro";
+    }
+}
+
 /* Carrega as tarefas ao abrir a página */
 
 carregarTarefas();
+AtualizarBotaoTema();

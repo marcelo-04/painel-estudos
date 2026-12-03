@@ -63,8 +63,8 @@ function carregarTarefas() {
             + " <button onclick='ConcluirTarefa(" + i + ")'>Concluir</button>"
             + " <button onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
             + "</li>";
-
     }
+    AtualizarEstatisticas();
 
 }
 
@@ -90,7 +90,7 @@ function lerTeste() {
 
 }
 
-function ExcluirTarefa(indice){
+function ExcluirTarefa(indice) {
 
     tarefas.splice(indice, 1);
 
@@ -99,13 +99,34 @@ function ExcluirTarefa(indice){
     carregarTarefas();
 }
 
-function ConcluirTarefa(indice){
+function ConcluirTarefa(indice) {
 
     tarefas[indice].concluida = true;
 
     localStorage.setItem("tarefas", JSON.stringify(tarefas)
     );
     carregarTarefas();
+}
+
+function AtualizarEstatisticas() {
+
+    let total = tarefas.length;
+    let concluidas = 0;
+
+    for(let i = 0; i < tarefas.length; i++) {
+        if(tarefas[i].concluidas) {
+            concluidas++;
+        }
+    }
+
+    let pendentes = total - concluidas;
+
+    document.getElementById("estatisticas").innerHTML =
+        "<h3>📊 Estatísticas</h3>"
+        + "<p>Total: " + total + "</p>"
+        + "<p>✅ Concluídas: " + concluidas + "</p>"
+        + "<p>⏳ Pendentes: " + pendentes + "</p>";
+
 }
 
 /* Carrega as tarefas ao abrir a página */

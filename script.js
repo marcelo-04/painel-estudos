@@ -110,11 +110,12 @@ function ConcluirTarefa(indice) {
 
 function AtualizarEstatisticas() {
 
+    console.log(tarefas);
     let total = tarefas.length;
     let concluidas = 0;
 
     for(let i = 0; i < tarefas.length; i++) {
-        if(tarefas[i].concluidas) {
+        if(tarefas[i].concluida) {
             concluidas++;
         }
     }

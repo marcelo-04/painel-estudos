@@ -129,7 +129,6 @@ function AtualizarEstatisticas() {
             concluidas++;
         }
     }
-
     let pendentes = total - concluidas;
 
     document.getElementById("estatisticas").innerHTML =
@@ -137,6 +136,8 @@ function AtualizarEstatisticas() {
         + "<p>Total: " + total + "</p>"
         + "<p>✅ Concluídas: " + concluidas + "</p>"
         + "<p>⏳ Pendentes: " + pendentes + "</p>";
+    
+    AtualizarProgresso();
 
 }
 
@@ -168,6 +169,33 @@ function AtualizarBotaoTema() {
         botao.innerHTML = 
         "🌙 Tema Escuro";
     }
+}
+
+function AtualizarProgresso() {
+
+    let total = tarefas.length;
+    let concluidas = 0;
+
+    for ( let i = 0; i < tarefas.length; i++) {
+        if (tarefas[i].concluida) {
+            concluidas++;
+        }
+    }
+    let porcentagem = 0;
+
+    if (total > 0) {
+        porcentagem = Math.round((concluidas / total) * 100);
+    }
+    document.getElementById("progresso").innerHTML =    
+
+        "<h3>📈 Progresso</h3>"
+        + "<div class='barra-progresso'>"
+        + "<div class='preenchimento' style='width:"
+        + porcentagem
+        + "%'>"
+        + porcentagem
+        + "%"
+        + "</div></div>";
 }
 
 /* Carrega as tarefas ao abrir a página */

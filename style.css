@@ -78,6 +78,19 @@ button:hover {
     font-weight: bold;
 }
 
+.btn-concluir {
+    background-color: #28a745;
+}
+
+.btn-excluir {
+    background-color: #dc3545;
+}
+
+button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
 
 
 

@@ -69,8 +69,12 @@ function carregarTarefas() {
             + tarefas[i].categoria
             + "] "
             + tarefas[i].descricao
-            + " <button onclick='ConcluirTarefa(" + i + ")'>Concluir</button>"
-            + " <button onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
+            + (
+                tarefas[i].concluida
+            ? " <button disabled>✔ Concluído</button>"
+            : " <button class='btn-concluir' onclick='ConcluirTarefa(" + i + ")'>Concluir</button>"
+            )
+            + " <button class='btn-excluir' onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
             + "</li>";
     }
 

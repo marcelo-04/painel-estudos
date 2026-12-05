@@ -1,29 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de Estudos</title>
 
     <link rel="stylesheet" href="style.css">
-
 </head>
-<body class="dark">
+
+<body>
 
     <div class="container">
+
         <h1>Painel de Estudos do Marcelo</h1>
-        
-        <input type="text"
-       id="tarefa"
-       placeholder="Digite sua tarefa">
 
-        <select id="filtroCategoria" onchange="carregarTarefas()">
+        <input
+            type="text"
+            id="tarefa"
+            placeholder="Digite sua tarefa">
 
-            <option value="TODOS">TODOS</option>
+        <!-- Categoria da nova tarefa -->
+        <select id="categoria">
+
             <option value="CCNA">CCNA</option>
             <option value="CONCURSO">CONCURSO</option>
             <option value="INGLES">INGLÊS</option>
-            <option value="PROGRAMACAO">PROGRAMAÇÂO</option>
+            <option value="PROGRAMACAO">PROGRAMAÇÃO</option>
             <option value="OUTROS">OUTROS</option>
 
         </select>
@@ -31,17 +34,40 @@
         <button onclick="AdicionarTarefa()">
             Adicionar
         </button>
+
         <button id="btnTema" onclick="AlternarTema()">
             🌙 Tema Escuro
         </button>
 
+        <br>
+
+        <!-- Filtro da lista -->
+        <select id="filtroCategoria" onchange="carregarTarefas()">
+
+            <option value="TODOS">TODOS</option>
+            <option value="CCNA">CCNA</option>
+            <option value="CONCURSO">CONCURSO</option>
+            <option value="INGLES">INGLÊS</option>
+            <option value="PROGRAMACAO">PROGRAMAÇÃO</option>
+            <option value="OUTROS">OUTROS</option>
+
+        </select>
+
         <ul id="listaTarefas">
+
         </ul>
-        <div id="estatisticas"></div>
-        <div id="progresso"></div>
+
+        <div id="estatisticas">
+
+        </div>
+
+        <div id="progresso">
+
+        </div>
 
         <p>
-            Organize seus estudos de CCNA, Concurso, Inglês, Programacão e Outros.
+            Organize seus estudos de CCNA, Concurso,
+            Inglês, Programação e Outros.
         </p>
 
     </div>
@@ -49,4 +75,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>

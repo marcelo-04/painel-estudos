@@ -49,6 +49,7 @@ function carregarTarefas() {
     lista.innerHTML = "";
 
     let filtro = document.getElementById("filtroCategoria").value;
+    let pesquisa = document.getElementById("pesquisa").value.toLowerCase();
 
     for (let i = 0; i < tarefas.length; i++) {
 
@@ -59,6 +60,10 @@ function carregarTarefas() {
             continue;
         }
 
+        if (pesquisa !== "" && !tarefas[i].descricao.toLowerCase().includes(pesquisa)
+        ) {
+            continue;
+        }
         lista.innerHTML +=
 
             "<li class='" +

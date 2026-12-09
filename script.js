@@ -13,6 +13,9 @@ function AdicionarTarefa() {
     let categoria =
     document.getElementById("categoria").value;
 
+    let prioridade =
+    document.getElementById("prioridade").value;
+
     if (tarefa == "") {
 
         alert("Digite uma tarefa!");
@@ -24,6 +27,7 @@ function AdicionarTarefa() {
 
         categoria: categoria,
         descricao: tarefa,
+        prioridade: prioridade,
         concluida: false
 
     };
@@ -64,13 +68,29 @@ function carregarTarefas() {
         ) {
             continue;
         }
+
+        //Verificar prioridade
+        let iconePrioridade = "";
+
+        if (tarefas[i].prioridade === "Alta") {
+            iconePrioridade = "🔴 Alta";
+        } else if (tarefas[i].prioridade === "Média") {
+            iconePrioridade = "🟡 Média";
+        } else if (tarefas[i].prioridade === "Baixa") {
+            iconePrioridade = "🟢 Baixa";
+        } else {
+            iconePrioridade = "⚪ Sem prioridade";
+        }
+
+        //Exibir Tarefas
         lista.innerHTML +=
 
             "<li class='" +
              (tarefas[i].concluida ? "concluida" : "")
             + "'>"
             + (tarefas[i].concluida ? "✅ " : "☐ ")
-            + "["
+            + iconePrioridade
+            + " | ["
             + tarefas[i].categoria
             + "] "
             + tarefas[i].descricao

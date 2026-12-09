@@ -47,104 +47,119 @@ function AdicionarTarefa() {
 
 function carregarTarefas() {
 
-    let lista =
-    document.getElementById("listaTarefas");
-    
+    let lista = document.getElementById("listaTarefas");
+
     lista.innerHTML = "";
 
     let filtro = document.getElementById("filtroCategoria").value;
+
     let pesquisa = document.getElementById("pesquisa").value.toLowerCase();
 
-    for (let i = 0; i < tarefas.length; i++) {
+    // BLOCO 1 - Definir a ordem das prioridades
+    let ordemPrioridade = {
+        "Alta": 1,
+        "Média": 2,
+        "Baixa": 3
+    };
 
+    // BLOCO 2 - Criar lista auxiliar preservando os índices
+    let tarefasOrdenadas = tarefas.map((tarefa, indice) => {
+        return {
+            tarefa: tarefa,
+            indiceOriginal: indice
+        };
+    });
+
+    // BLOCO 3 - Ordenar as tarefas
+    tarefasOrdenadas.sort((a, b) => {
+
+        let prioridadeA =
+            ordemPrioridade[a.tarefa.prioridade] || 4;
+
+        let prioridadeB =
+            ordemPrioridade[b.tarefa.prioridade] || 4;
+
+        return prioridadeA - prioridadeB;
+
+    });
+
+    // BLOCO 4 - Percorrer a lista ordenada
+    for (let i = 0; i < tarefasOrdenadas.length; i++) {
+
+        let tarefaAtual = tarefasOrdenadas[i].tarefa;
+
+        let indiceOriginal = tarefasOrdenadas[i].indiceOriginal;
+
+        // Filtrar por categoria
         if (
             filtro !== "TODOS" &&
-            tarefas[i].categoria !== filtro
+            tarefaAtual.categoria !== filtro
         ) {
             continue;
         }
 
-        if (pesquisa !== "" && !tarefas[i].descricao.toLowerCase().includes(pesquisa)
+        // Filtrar pela pesquisa
+        if (
+            pesquisa !== "" &&
+            !tarefaAtual.descricao.toLowerCase().includes(pesquisa)
         ) {
             continue;
         }
 
-        //Verificar prioridade
+        // Verificar prioridade
         let iconePrioridade = "";
 
-        if (tarefas[i].prioridade === "Alta") {
+        if (tarefaAtual.prioridade === "Alta") {
+
             iconePrioridade = "🔴 Alta";
-        } else if (tarefas[i].prioridade === "Média") {
+
+        } else if (tarefaAtual.prioridade === "Média") {
+
             iconePrioridade = "🟡 Média";
-        } else if (tarefas[i].prioridade === "Baixa") {
+
+        } else if (tarefaAtual.prioridade === "Baixa") {
+
             iconePrioridade = "🟢 Baixa";
+
         } else {
+
             iconePrioridade = "⚪ Sem prioridade";
+
         }
 
-        //Exibir Tarefas
+        // Exibir tarefas
         lista.innerHTML +=
 
             "<li class='" +
-             (tarefas[i].concluida ? "concluida" : "")
+            (tarefaAtual.concluida ? "concluida" : "")
             + "'>"
-            + (tarefas[i].concluida ? "✅ " : "☐ ")
+
+            + (tarefaAtual.concluida ? "✅ " : "☐ ")
+
             + iconePrioridade
+
             + " | ["
-            + tarefas[i].categoria
+
+            + tarefaAtual.categoria
+
             + "] "
-            + tarefas[i].descricao
+
+            + tarefaAtual.descricao
+
             + (
-                tarefas[i].concluida
-            ? " <button disabled>✔ Concluído</button>"
-            : " <button class='btn-concluir' onclick='ConcluirTarefa(" + i + ")'>Concluir</button>"
+                tarefaAtual.concluida
+
+                ? " <button disabled>✔ Concluído</button>"
+
+                : " <button class='btn-concluir' onclick='ConcluirTarefa(" + indiceOriginal + ")'>Concluir</button>"
             )
-            + " <button class='btn-excluir' onclick='ExcluirTarefa(" + i + ")'>Excluir</button>"
+
+            + " <button class='btn-excluir' onclick='ExcluirTarefa(" + indiceOriginal + ")'>Excluir</button>"
+
             + "</li>";
     }
 
     AtualizarEstatisticas();
-
-}
-
-/* Funções de teste */
-
-function salvarTeste() {
-
-    localStorage.setItem(
-        "curso",
-        "CCNA 200-301"
-    );
-
-    alert("Salvo!");
-
-}
-
-function lerTeste() {
-
-    let valor =
-    localStorage.getItem("curso");
-
-    alert(valor);
-
-}
-
-function ExcluirTarefa(indice) {
-
-    tarefas.splice(indice, 1);
-
-    localStorage.setItem("tarefas", JSON.stringify(tarefas)
-    );
-    carregarTarefas();
-}
-
-function ConcluirTarefa(indice) {
-
-    tarefas[indice].concluida = true;
-
-    localStorage.setItem("tarefas", JSON.stringify(tarefas)
-    );
-    carregarTarefas();
 }
 
 function AtualizarEstatisticas() {

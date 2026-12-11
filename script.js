@@ -98,6 +98,43 @@ function carregarTarefas() {
                 partes[2] + "/" + partes[1] + "/" + partes[0];
         }
 
+        // Verificar prazo da tarefa
+        let statusPrazo = "";
+
+        if (tarefaAtual.dataVencimento) {
+
+            let hoje = new Date();
+            let ano = hoje.getFullYear();
+            let mes = String(hoje.getMonth() + 1).padStart(2, "0");
+            let dia = String(hoje.getDate()).padStart(2, "0");
+            let dataHoje = ano + "-" + mes + "-" + dia;
+
+            if (tarefaAtual.concluida) {
+                statusPrazo = "✅ Concluída";
+            } else if (tarefaAtual.dataVencimento < dataHoje) {
+                statusPrazo = "🔴 Atrasada";
+            } else if (tarefaAtual.dataVencimento === dataHoje) {
+                statusPrazo = "🟡 Vence hoje";
+            } else {
+                statusPrazo = "🟢 No prazo";
+            }
+        }
+
+        // Definir a classe CSS conforme o prazo
+
+        let classePrazo = "";
+
+        if (!tarefaAtual.concluida) {
+
+            if (statusPrazo === "🔴 Atrasada") {
+                classePrazo = "atrasada";
+            } else if (statusPrazo === "🟡 Vence hoje") {
+                classePrazo = "vence-hoje";
+            } else if (statusPrazo === "🟢 No prazo") {
+                classePrazo = "no-prazo";
+            }
+        }
+
         // Filtrar por categoria
         if (
             filtro !== "TODOS" &&
@@ -131,15 +168,23 @@ function carregarTarefas() {
         lista.innerHTML +=
 
             "<li class='" +
-            (tarefaAtual.concluida ? "concluida" : "")
+            (tarefaAtual.concluida ? "concluida" : classePrazo)
             + "'>"
             + (tarefaAtual.concluida ? "✅ " : "☐ ")
             + iconePrioridade
             + " | ["
             + tarefaAtual.categoria
             + "] "
+
+            + "<span class='" +
+            (tarefaAtual.concluida ? "descricao-concluida" : "")
+            + "'>"
             + tarefaAtual.descricao
+            + "</span>"
+
             + (dataFormatada ? " | 📅 " + dataFormatada : "")
+            + (statusPrazo ? " | " + statusPrazo : "")
+
             + (
                 tarefaAtual.concluida
                 ? " <button disabled>✔ Concluído</button>"
@@ -325,6 +370,16 @@ async function ImportarTarefas(event) {
         // Permite selecionar novamente o mesmo arquivo
         event.target.value = "";
     }
+}
+
+function ConcluirTarefa(indice) {
+
+    tarefas[indice].concluida = true;
+    localStorage.setItem(
+        "tarefas",
+        JSON.stringify(tarefas)
+    );
+    carregarTarefas();
 }
 
 /* Carrega as tarefas ao abrir a página */

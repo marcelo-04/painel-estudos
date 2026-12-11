@@ -8,13 +8,16 @@ JSON.parse(
 function AdicionarTarefa() {
 
     let tarefa =
-    document.getElementById("tarefa").value;
+        document.getElementById("tarefa").value;
 
     let categoria =
-    document.getElementById("categoria").value;
+        document.getElementById("categoria").value;
 
     let prioridade =
-    document.getElementById("prioridade").value;
+        document.getElementById("prioridade").value;
+
+    let dataVencimento = 
+        document.getElementById("dataVencimento").value;
 
     if (tarefa == "") {
 
@@ -24,12 +27,11 @@ function AdicionarTarefa() {
     }
 
     let novaTarefa = {
-
         categoria: categoria,
         descricao: tarefa,
         prioridade: prioridade,
+        dataVencimento: dataVencimento,
         concluida: false
-
     };
 
     tarefas.push(novaTarefa);
@@ -42,6 +44,7 @@ function AdicionarTarefa() {
     carregarTarefas();
 
     document.getElementById("tarefa").value = "";
+    document.getElementById(dataVencimento).value = "";
 
 }
 
@@ -86,6 +89,15 @@ function carregarTarefas() {
         let tarefaAtual = tarefasOrdenadas[i].tarefa;
         let indiceOriginal = tarefasOrdenadas[i].indiceOriginal;
 
+        // Formatar data de Vencimento
+        let dataFormatada = "";
+
+        if (tarefaAtual.dataVencimento) {
+            let partes = tarefaAtual.dataVencimento.split("-");
+            dataFormatada = 
+                partes[2] + "/" + partes[1] + "/" + partes[0];
+        }
+
         // Filtrar por categoria
         if (
             filtro !== "TODOS" &&
@@ -127,6 +139,7 @@ function carregarTarefas() {
             + tarefaAtual.categoria
             + "] "
             + tarefaAtual.descricao
+            + (dataFormatada ? " | 📅 " + dataFormatada : "")
             + (
                 tarefaAtual.concluida
                 ? " <button disabled>✔ Concluído</button>"

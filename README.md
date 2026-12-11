@@ -8,27 +8,28 @@ Aplicação web desenvolvida para auxiliar na organização e acompanhamento dos
 - Programação
 - Outros
 
+## 🌐 Acesse o Projeto
+
+[Painel de Estudos Online](https://marcelo-04.github.io/painel-estudos/)
+
 ## 🚀 Funcionalidades
 
-✅ Adicionar tarefas
-
-✅ Excluir tarefas
-
-✅ Marcar tarefas como concluídas
-
-✅ Categorizar tarefas
-
-✅ Filtro por categoria
-
-✅ Estatísticas em tempo real
-
-✅ Barra de progresso de conclusão
-
-✅ Tema Claro/Escuro
-
-✅ Persistência de dados com LocalStorage
-
-✅ Persistência do tema selecionado
+- ✅ Adicionar tarefas
+- ✅ Excluir tarefas
+- ✅ Marcar tarefas como concluídas
+- ✅ Categorizar tarefas
+- ✅ Definir prioridades (Alta, Média e Baixa)
+- ✅ Ordenar tarefas automaticamente por prioridade
+- ✅ Filtrar tarefas por categoria
+- ✅ Pesquisar tarefas por texto
+- ✅ Estatísticas em tempo real
+- ✅ Barra de progresso de conclusão
+- ✅ Alternar entre tema claro e escuro
+- ✅ Persistência de tarefas com LocalStorage
+- ✅ Persistência do tema selecionado
+- ✅ Exportar tarefas para JSON
+- ✅ Importar tarefas de arquivos JSON
+- ✅ Validar arquivos antes da importação
 
 ## 📊 Funcionalidades do Dashboard
 
@@ -84,23 +85,46 @@ As tarefas permanecem salvas mesmo após:
 - Fechar o navegador
 - Reiniciar o computador
 
-## 📋 Como Utilizar
+## 💾 Backup e Restauração
 
-1. Digite uma tarefa.
-2. Escolha uma categoria.
-3. Clique em **Adicionar**.
-4. Utilize **Concluir** para finalizar uma tarefa.
-5. Utilize **Excluir** para remover uma tarefa.
-6. Utilize o filtro para visualizar categorias específicas.
+O Painel de Estudos permite criar backups das tarefas
+e restaurá-las em outro navegador ou computador.
+
+### 📤 Exportar tarefas
+
+1. Clique em **Exportar tarefas**.
+2. O navegador fará o download do arquivo `tarefas.json`.
+3. Guarde esse arquivo como backup.
+
+### 📥 Importar tarefas
+
+1. Clique em **Importar tarefas**.
+2. Selecione um arquivo JSON válido.
+3. Confirme a substituição das tarefas existentes.
+4. As tarefas serão carregadas e salvas no LocalStorage.
+
+**Atenção:** a importação substitui todas as tarefas
+existentes no navegador atual.
+
+O arquivo JSON preserva:
+- Categoria
+- Descrição
+- Prioridade
+- Status de conclusão
 
 ## 🚧 Melhorias Futuras
 
-- [ ] Busca de tarefas
-- [ ] Data de vencimento
-- [ ] Ordenação de tarefas
-- [ ] Exportação de dados
-- [ ] Integração com banco de dados MySQL
-- [ ] Hospedagem via GitHub Pages
+- [x] Busca de tarefas
+- [x] Ordenação por prioridade
+- [x] Exportação de tarefas em JSON
+- [x] Importação de tarefas em JSON
+- [x] Publicação no GitHub Pages
+- [ ] Data de vencimento das tarefas
+- [ ] Destaque automático para tarefas atrasadas
+- [ ] Estatísticas por categoria
+- [ ] Layout responsivo aprimorado
+- [ ] Sincronização automática entre dispositivos
+- [ ] Integração futura com banco de dados
 
 ## 🔄 Versionamento
 
@@ -108,4 +132,4 @@ Projeto versionado com Git e hospedado no GitHub.
 
 ## 👨‍💻 Autor
 
-Marcelo Alves Nogueira
+Desenvolvido pelo DEV @Marcelo Alves Nogueira

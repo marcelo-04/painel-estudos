@@ -41,11 +41,23 @@
         <button onclick="AdicionarTarefa()">
             Adicionar
         </button>
-
         <button id="btnTema" onclick="AlternarTema()">
             🌙 Tema Escuro
         </button>
+        <button onclick="ExportarTarefas()">
+            📤 Exportar tarefas
+        </button>
+        <button onclick="document.getElementById('arquivoImportacao').click()">
+            📥 Importar tarefas
+        </button>
 
+        <input
+            type="file"
+            id="arquivoImportacao"
+            accept=".json, application/json"
+            style="display: none;"
+            onchange="ImportarTarefas(event)">
+        
         <br>
 
         <!-- Filtro da lista -->
@@ -63,15 +75,19 @@
         <input type="text" id="pesquisa" placeholder="Pesquisar tarefa" onkeydown="carregarTarefas()"> 
 
         <ul id="listaTarefas"></ul>
-
         <div id="estatisticas"></div>
-
         <div id="progresso"></div>
 
         <p>
             Organize seus estudos de CCNA, Concurso,
             Inglês, Programação e Outros.
         </p>
+
+        <footer class="rodape">
+            <p>
+                Desenvolvido pelo DEV @Marcelo Alves Nogueira
+            </p>
+        </footer>
 
     </div>
 

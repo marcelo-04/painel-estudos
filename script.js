@@ -75,19 +75,15 @@ function carregarTarefas() {
 
         let prioridadeA =
             ordemPrioridade[a.tarefa.prioridade] || 4;
-
         let prioridadeB =
             ordemPrioridade[b.tarefa.prioridade] || 4;
-
         return prioridadeA - prioridadeB;
-
     });
 
     // BLOCO 4 - Percorrer a lista ordenada
     for (let i = 0; i < tarefasOrdenadas.length; i++) {
 
         let tarefaAtual = tarefasOrdenadas[i].tarefa;
-
         let indiceOriginal = tarefasOrdenadas[i].indiceOriginal;
 
         // Filtrar por categoria
@@ -110,21 +106,13 @@ function carregarTarefas() {
         let iconePrioridade = "";
 
         if (tarefaAtual.prioridade === "Alta") {
-
             iconePrioridade = "🔴 Alta";
-
         } else if (tarefaAtual.prioridade === "Média") {
-
             iconePrioridade = "🟡 Média";
-
         } else if (tarefaAtual.prioridade === "Baixa") {
-
             iconePrioridade = "🟢 Baixa";
-
         } else {
-
             iconePrioridade = "⚪ Sem prioridade";
-
         }
 
         // Exibir tarefas
@@ -133,29 +121,19 @@ function carregarTarefas() {
             "<li class='" +
             (tarefaAtual.concluida ? "concluida" : "")
             + "'>"
-
             + (tarefaAtual.concluida ? "✅ " : "☐ ")
-
             + iconePrioridade
-
             + " | ["
-
             + tarefaAtual.categoria
-
             + "] "
-
             + tarefaAtual.descricao
-
             + (
                 tarefaAtual.concluida
-
                 ? " <button disabled>✔ Concluído</button>"
-
                 : " <button class='btn-concluir' onclick='ConcluirTarefa(" + indiceOriginal + ")'>Concluir</button>"
             )
 
             + " <button class='btn-excluir' onclick='ExcluirTarefa(" + indiceOriginal + ")'>Excluir</button>"
-
             + "</li>";
     }
 
@@ -240,6 +218,100 @@ function AtualizarProgresso() {
         + porcentagem
         + "%"
         + "</div></div>";
+}
+
+function ExportarTarefas() {
+    let dados = JSON.stringify(tarefas, null, 2);
+    let arquivo = new Blob(
+        [dados],
+        {type: "application/json"}
+    );
+
+    let url = URL.createObjectURL(arquivo);
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "tarefas.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+async function ImportarTarefas(event) {
+
+    let arquivo = event.target.files[0];
+
+    if (!arquivo) {
+        return;
+    }
+
+    try {
+
+        let conteudo = await arquivo.text();
+        let tarefasImportadas = JSON.parse(conteudo);
+
+        // Verificar se o JSON contém uma lista
+        if (!Array.isArray(tarefasImportadas)) {
+            alert("Arquivo inválido! O JSON deve conter uma lista de tarefas.");
+            return;
+        }
+        if (tarefasImportadas.length === 0) {
+            alert("O arquivo JSON não contém tarefas para importar!");
+            return;
+        }
+
+        // Validar cada tarefa
+        let arquivoValido = tarefasImportadas.every(tarefa => {
+
+            return (
+                tarefa !== null &&
+                typeof tarefa === "object" &&
+                !Array.isArray(tarefa) &&
+                typeof tarefa.categoria === "string" &&
+                typeof tarefa.descricao === "string" &&
+                tarefa.descricao.trim() !== "" &&
+                typeof tarefa.concluida === "boolean" &&
+                (
+                    tarefa.prioridade === undefined ||
+                    ["Alta", "Média", "Baixa"].includes(tarefa.prioridade)
+                )
+            );
+
+        });
+
+        if (!arquivoValido) {
+
+            alert("Arquivo inválido! Existem tarefas com dados incorretos.");
+            return;
+        }
+
+        // Confirmar antes de substituir
+        let confirmar = confirm(
+            "Deseja substituir suas tarefas atuais pelas tarefas do arquivo?"
+        );
+
+        if (!confirmar) {
+            return;
+        }
+        // Atualizar o array
+        tarefas = tarefasImportadas;
+
+        // Salvar no navegador
+        localStorage.setItem(
+            "tarefas",
+            JSON.stringify(tarefas)
+        );
+        // Atualizar a tela
+        carregarTarefas();
+        alert("Tarefas importadas com sucesso!");
+    } catch (erro) {
+        console.error("Erro ao importar:", erro);
+        alert("Não foi possível importar o arquivo JSON.");
+
+    } finally {
+        // Permite selecionar novamente o mesmo arquivo
+        event.target.value = "";
+    }
 }
 
 /* Carrega as tarefas ao abrir a página */

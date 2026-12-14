@@ -5,6 +5,8 @@ JSON.parse(
     localStorage.getItem("tarefas")
 ) || [];
 
+let indiceEdicao = null;
+
 function AdicionarTarefa() {
 
     let tarefa =
@@ -34,7 +36,22 @@ function AdicionarTarefa() {
         concluida: false
     };
 
-    tarefas.push(novaTarefa);
+    if (indiceEdicao !== null) {
+        // Atualizar tarefa existente
+        tarefas[indiceEdicao] = {
+            ...tarefas[indiceEdicao],
+            categoria: categoria,
+            descricao: tarefa,
+            prioridade: prioridade,
+            dataVencimento: dataVencimento
+        };
+        indiceEdicao = null;
+
+        document.getElementById("btnAdicionar").innerText = "Adicionar";
+    } else {
+        //Cadastrar nova tarefa
+        tarefas.push(novaTarefa);
+    }
 
     localStorage.setItem(
         "tarefas",
@@ -44,7 +61,7 @@ function AdicionarTarefa() {
     carregarTarefas();
 
     document.getElementById("tarefa").value = "";
-    document.getElementById(dataVencimento).value = "";
+    document.getElementById("dataVencimento").value = "";
 
 }
 
@@ -188,10 +205,11 @@ function carregarTarefas() {
             + (
                 tarefaAtual.concluida
                 ? " <button disabled>✔ Concluído</button>"
-                : " <button class='btn-concluir' onclick='ConcluirTarefa(" + indiceOriginal + ")'>Concluir</button>"
+                : " <button class='btn-concluir' onclick='ConcluirTarefa(" + indiceOriginal + ")'> ✅ Concluir</button>"
             )
 
-            + " <button class='btn-excluir' onclick='ExcluirTarefa(" + indiceOriginal + ")'>Excluir</button>"
+            + " <button class='btn-editar' onclick='EditarTarefa(" + indiceOriginal + ")'> ✏️ Editar</button>"
+            + " <button class='btn-excluir' onclick='ExcluirTarefa(" + indiceOriginal + ")'> 🗑️ Excluir</button>"
             + "</li>";
     }
 
@@ -379,6 +397,37 @@ function ConcluirTarefa(indice) {
         "tarefas",
         JSON.stringify(tarefas)
     );
+    carregarTarefas();
+}
+
+function EditarTarefa(indice) {
+
+    let tarefaSelecionada = tarefas[indice];
+
+    document.getElementById("tarefa").value =
+        tarefaSelecionada.descricao;
+    document.getElementById("categoria").value =
+        tarefaSelecionada.categoria;
+    document.getElementById("prioridade").value =
+        tarefaSelecionada.prioridade || "Alta";
+    document.getElementById("dataVencimento").value =
+        tarefaSelecionada.dataVencimento || "";
+    indiceEdicao = indice;
+
+    document.getElementById("btnAdicionar").innerText = " 💾 Salvar alterações";
+   
+    document.getElementById("tarefa").focus();
+}
+
+// Função para excluir tarefas
+function ExcluirTarefa(indice) {
+    tarefas.splice(indice, 1);
+
+    localStorage.setItem(
+        "tarefas", 
+        JSON.stringify(tarefas)
+    );
+
     carregarTarefas();
 }
 

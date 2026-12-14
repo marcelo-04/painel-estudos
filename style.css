@@ -160,3 +160,13 @@ ul {
     background-color: #244d35;
     border-left: 4px solid #28a745;
 }
+
+/* Botão Editar*/
+.btn-editar {
+    background-color: #f59e0b;
+    color: #111827;
+}
+
+.btn-editar:hover {
+    background-color: #d97706;
+}

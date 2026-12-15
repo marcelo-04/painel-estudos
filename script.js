@@ -216,6 +216,7 @@ function carregarTarefas() {
     }
 
     AtualizarEstatisticas();
+    AtualizarEstatisticasCategoria();
 }
 
 function AtualizarEstatisticas() {
@@ -454,6 +455,36 @@ function CancelarEdicao() {
 
     // Esconder o botão Cancelar
      document.getElementById("btnCancelar").style.display = "none";   
+}
+
+function AtualizarEstatisticasCategoria() {
+
+    let painel = document.getElementById("estatisticasCategoria");
+
+    painel.innerHTML = "<h3>📊 Estatísticas por Categoria</h3>";
+
+    let categorias = ["CCNA", "CONCURSO", "INGLES", "PROGRAMACAO", "OUTROS"];
+
+    for (let categoria of categorias) {
+        let tarefasCategoria = tarefas.filter(
+            tarefa => tarefa.categoria === categoria  
+        );
+
+        let total = tarefasCategoria.length;
+        let concluidas = tarefasCategoria.filter(
+            tarefa => tarefa.concluida
+        ).length;
+
+        let pendentes = total - concluidas;
+
+        if (total > 0) {
+            painel.innerHTML +=
+                "<p><strong>" + categoria + "</strong>: " +
+                total + " tarefas | ✅ " +
+                concluidas + " concluídas | ⏳ " +
+                pendentes + " pendentes</p>";
+        }
+    }
 }
 
 /* Carrega as tarefas ao abrir a página */

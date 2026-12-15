@@ -48,6 +48,8 @@ function AdicionarTarefa() {
         indiceEdicao = null;
 
         document.getElementById("btnAdicionar").innerText = "Adicionar";
+        document.getElementById("btnCancelar").style.display = "none";
+
     } else {
         //Cadastrar nova tarefa
         tarefas.push(novaTarefa);
@@ -404,6 +406,11 @@ function EditarTarefa(indice) {
 
     let tarefaSelecionada = tarefas[indice];
 
+    if (!tarefaSelecionada) {
+        alert("Tarefa não encontrada!");
+        return;
+    }
+
     document.getElementById("tarefa").value =
         tarefaSelecionada.descricao;
     document.getElementById("categoria").value =
@@ -412,10 +419,11 @@ function EditarTarefa(indice) {
         tarefaSelecionada.prioridade || "Alta";
     document.getElementById("dataVencimento").value =
         tarefaSelecionada.dataVencimento || "";
+
     indiceEdicao = indice;
 
     document.getElementById("btnAdicionar").innerText = " 💾 Salvar alterações";
-   
+    document.getElementById("btnCancelar").style.display = "inline-block";
     document.getElementById("tarefa").focus();
 }
 
@@ -429,6 +437,23 @@ function ExcluirTarefa(indice) {
     );
 
     carregarTarefas();
+}
+
+function CancelarEdicao() {
+    // Sair do mod de edição
+    indiceEdicao = null;
+
+    // Limpar os campos do formulário
+    document.getElementById("tarefa").value = "";
+    document.getElementById("categoria").value = "CCNA";
+    document.getElementById("prioridade").value = "Alta";
+    document.getElementById("dataVencimento").value = "";
+
+    // Restaurar o botão Adicionar
+     document.getElementById("btnAdicionar").innerText = "Adicionar";
+
+    // Esconder o botão Cancelar
+     document.getElementById("btnCancelar").style.display = "none";   
 }
 
 /* Carrega as tarefas ao abrir a página */

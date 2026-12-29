@@ -157,10 +157,11 @@ O arquivo JSON preserva:
 - [x] Exportação de tarefas em JSON
 - [x] Importação de tarefas em JSON
 - [x] Publicação no GitHub Pages
-- [ ] Data de vencimento das tarefas
-- [ ] Destaque automático para tarefas atrasadas
-- [ ] Estatísticas por categoria
-- [ ] Layout responsivo aprimorado
+- [x] Data de vencimento das tarefas
+- [x] Destaque automático para tarefas atrasadas
+- [x] Estatísticas por categoria
+- [x] Layout responsivo aprimorado
+- [x] Barras de progresso por categoria
 - [ ] Sincronização automática entre dispositivos
 - [ ] Integração futura com banco de dados
 

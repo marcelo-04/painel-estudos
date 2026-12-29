@@ -30,6 +30,39 @@ Aplicação web desenvolvida para auxiliar na organização e acompanhamento dos
 - ✅ Exportar tarefas para JSON
 - ✅ Importar tarefas de arquivos JSON
 - ✅ Validar arquivos antes da importação
+- ✅ Cadastro, edição e exclusão de tarefas
+- ✅ Conclusão e reabertura de tarefas
+- ✅ Cancelamento de edição sem salvar alterações
+- ✅ Organização por categorias (CCNA, Concurso, Inglês, Programação e Outros)
+- ✅ Definição de prioridades
+- ✅ Datas de vencimento e indicadores de prazo
+- ✅ Pesquisa e filtros de tarefas
+- ✅ Estatísticas gerais de tarefas
+- ✅ Estatísticas individuais por categoria
+- ✅ Barras de progresso geral e por categoria
+- ✅ Tema claro e escuro
+- ✅ Armazenamento local com LocalStorage
+- ✅ Exportação e importação de tarefas em JSON
+
+## 📊 Acompanhamento de Progresso
+
+O Painel de Estudos permite acompanhar a evolução dos estudos
+por meio de indicadores automáticos.
+
+### Estatísticas gerais
+- Total de tarefas cadastradas
+- Quantidade de tarefas concluídas
+- Quantidade de tarefas pendentes
+- Percentual geral de conclusão
+
+### Estatísticas por categoria
+- Total de tarefas em cada categoria
+- Quantidade de tarefas concluídas e pendentes
+- Barra de progresso individual
+- Percentual de conclusão por categoria
+
+Os indicadores são atualizados automaticamente quando
+uma tarefa é concluída ou reaberta.
 
 ## 📊 Funcionalidades do Dashboard
 
@@ -75,15 +108,18 @@ O sistema permite alternar entre tema claro e escuro.
 
 A preferência é armazenada automaticamente no navegador e restaurada ao abrir o projeto novamente.
 
-## 💾 Armazenamento
+## 💾 Armazenamento de Dados
 
-Os dados são gravados utilizando LocalStorage.
+As tarefas são armazenadas no LocalStorage do navegador.
 
-As tarefas permanecem salvas mesmo após:
+Isso permite preservar as informações mesmo após atualizar
+ou fechar a página.
 
-- Atualizar a página
-- Fechar o navegador
-- Reiniciar o computador
+Os dados não são sincronizados automaticamente entre
+computadores ou navegadores diferentes.
+
+Para transferir tarefas entre dispositivos, utilize os
+recursos de exportação e importação em JSON.
 
 ## 💾 Backup e Restauração
 

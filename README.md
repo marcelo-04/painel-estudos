@@ -14,36 +14,38 @@ Aplicação web desenvolvida para auxiliar na organização e acompanhamento dos
 
 ## 🚀 Funcionalidades
 
-- ✅ Adicionar tarefas
-- ✅ Excluir tarefas
-- ✅ Marcar tarefas como concluídas
-- ✅ Categorizar tarefas
+### 📝 Gerenciamento de Tarefas
+- ✅ Adicionar, editar e excluir tarefas
+- ✅ Concluir e reabrir tarefas
+- ✅ Cancelar edições sem salvar alterações
+- ✅ Organizar tarefas por categorias
 - ✅ Definir prioridades (Alta, Média e Baixa)
 - ✅ Ordenar tarefas automaticamente por prioridade
-- ✅ Filtrar tarefas por categoria
+- ✅ Definir datas de vencimento e visualizar indicadores de prazo
+
+### 🔎 Pesquisa e Organização
 - ✅ Pesquisar tarefas por texto
-- ✅ Estatísticas em tempo real
-- ✅ Barra de progresso de conclusão
+- ✅ Filtrar tarefas por categoria
+- ✅ Categorias disponíveis: CCNA, Concurso, Inglês, Programação e Outros
+
+### 📊 Estatísticas e Progresso
+- ✅ Estatísticas gerais de tarefas
+- ✅ Contagem de tarefas concluídas e pendentes
+- ✅ Estatísticas individuais por categoria
+- ✅ Barra de progresso geral
+- ✅ Barras de progresso por categoria
+- ✅ Atualização automática dos indicadores
+
+### 🎨 Personalização
 - ✅ Alternar entre tema claro e escuro
-- ✅ Persistência de tarefas com LocalStorage
-- ✅ Persistência do tema selecionado
-- ✅ Exportar tarefas para JSON
+- ✅ Salvar a preferência de tema no navegador
+
+### 💾 Armazenamento e Backup
+- ✅ Armazenar tarefas no LocalStorage
+- ✅ Preservar tarefas após atualizar a página
+- ✅ Exportar tarefas para arquivos JSON
 - ✅ Importar tarefas de arquivos JSON
 - ✅ Validar arquivos antes da importação
-- ✅ Cadastro, edição e exclusão de tarefas
-- ✅ Conclusão e reabertura de tarefas
-- ✅ Cancelamento de edição sem salvar alterações
-- ✅ Organização por categorias (CCNA, Concurso, Inglês, Programação e Outros)
-- ✅ Definição de prioridades
-- ✅ Datas de vencimento e indicadores de prazo
-- ✅ Pesquisa e filtros de tarefas
-- ✅ Estatísticas gerais de tarefas
-- ✅ Estatísticas individuais por categoria
-- ✅ Barras de progresso geral e por categoria
-- ✅ Tema claro e escuro
-- ✅ Armazenamento local com LocalStorage
-- ✅ Exportação e importação de tarefas em JSON
-
 ## 📊 Acompanhamento de Progresso
 
 O Painel de Estudos permite acompanhar a evolução dos estudos

@@ -170,3 +170,28 @@ ul {
 .btn-editar:hover {
     background-color: #d97706;
 }
+
+/* Estatísticas por categoria */
+.categoria-progresso {
+    margin-bottom: 20px;
+}
+
+.barra-categoria {
+    width: 100%;
+    background-color: #444;
+    border-radius: 20px;
+    height: 24px;
+    overflow: hidden;
+}
+
+.preenchimento-categoria {
+    background-color: #28a745;
+    height: 100%;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    line-height: 24px;
+    min-width: 0;
+}
+

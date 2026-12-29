@@ -476,13 +476,28 @@ function AtualizarEstatisticasCategoria() {
         ).length;
 
         let pendentes = total - concluidas;
+        let percentual = total > 0
+            ? Math.round((concluidas / total) * 100) : 0;
 
         if (total > 0) {
-            painel.innerHTML +=
-                "<p><strong>" + categoria + "</strong>: " +
-                total + " tarefas | ✅ " +
-                concluidas + " concluídas | ⏳ " +
-                pendentes + " pendentes</p>";
+
+            painel.innerHTML += `
+                <div class="categoria-progresso">
+                    <p>
+                        <strong>${categoria}</strong>:
+                        ${total} tarefas |
+                        ✅ ${concluidas} concluídas |
+                        ⏳ ${pendentes} pendentes
+                    </p>
+
+                    <div class="barra-categoria">
+                        <div class="preenchimento-categoria"
+                            style="width: ${percentual}%">
+                            ${percentual}%
+                        </div>
+                    </div>
+                </div>
+            `;
         }
     }
 }

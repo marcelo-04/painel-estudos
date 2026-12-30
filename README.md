@@ -46,6 +46,16 @@ Aplicação web desenvolvida para auxiliar na organização e acompanhamento dos
 - ✅ Exportar tarefas para arquivos JSON
 - ✅ Importar tarefas de arquivos JSON
 - ✅ Validar arquivos antes da importação
+
+### 🔔 Alertas de Vencimento
+- ✅ Identificação automática de tarefas atrasadas
+- ✅ Alertas para tarefas que vencem hoje
+- ✅ Contagem de tarefas dentro do prazo
+- ✅ Atualização automática ao concluir tarefas
+- ✅ Tarefas concluídas não geram alertas
+- ✅ Compatibilidade com temas claro e escuro
+- ✅ Layout responsivo para dispositivos móveis
+
 ## 📊 Acompanhamento de Progresso
 
 O Painel de Estudos permite acompanhar a evolução dos estudos

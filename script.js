@@ -428,7 +428,7 @@ function EditarTarefa(indice) {
     document.getElementById("btnCancelar").style.display = "inline-block";
     document.getElementById("tarefa").focus();
 }
-https://stackblitz.com/
+
 // Função para excluir tarefas
 function ExcluirTarefa(indice) {
     tarefas.splice(indice, 1);

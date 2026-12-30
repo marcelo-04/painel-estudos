@@ -206,7 +206,7 @@ function carregarTarefas() {
 
             + (
                 tarefaAtual.concluida
-                ? " <button disabled>✔ Concluído</button>"
+                ? " <button class='btn-reabrir' onclick='ReabrirTarefa(" + indiceOriginal + ")'> 🔄 Reabrir</button>"
                 : " <button class='btn-concluir' onclick='ConcluirTarefa(" + indiceOriginal + ")'> ✅ Concluir</button>"
             )
 
@@ -396,12 +396,44 @@ async function ImportarTarefas(event) {
 
 function ConcluirTarefa(indice) {
 
+    // Verificar se a tarefa existe
+    if (!tarefas[indice]) {
+        return;
+    }
+
+    // Marcar como concluída
     tarefas[indice].concluida = true;
+
+    // Registrar a data e hora da conclusão
+    tarefas[indice].dataConclusao = new Date().toISOString();
+
+    // Salvar no LocalStorage
     localStorage.setItem(
         "tarefas",
         JSON.stringify(tarefas)
     );
+    // Atualizar o painel
     carregarTarefas();
+}
+
+function ReabrirTarefa(indice) {
+    // Verifica se a tarefa existe
+    if (!tarefas[indice]) {
+        return;
+    }
+    // Voltar a tarefa para pendente
+    tarefas[indice].concluida = false;
+
+    // Voltar a data de conclusão
+    delete tarefas[indice].dataConclusao;
+
+    // Salvar no LocalStorage
+    localStorage.setItem(
+        "tarefas",
+        JSON.stringify(tarefas)
+    );
+    // Atualizar o painel
+    carregarTarefas();  
 }
 
 function EditarTarefa(indice) {

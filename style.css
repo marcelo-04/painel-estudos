@@ -280,3 +280,13 @@ ul {
     color: #66a3ff;
 }
 
+/* Botão Reabrir Tarefa */
+.btn-reabrir {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-reabrir:hover {
+    background-color: #5a6268;
+}
+

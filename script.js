@@ -217,6 +217,7 @@ function carregarTarefas() {
 
     AtualizarEstatisticas();
     AtualizarEstatisticasCategoria();
+    AtualizarAlertasVencimento();
 }
 
 function AtualizarEstatisticas() {
@@ -427,7 +428,7 @@ function EditarTarefa(indice) {
     document.getElementById("btnCancelar").style.display = "inline-block";
     document.getElementById("tarefa").focus();
 }
-
+https://stackblitz.com/
 // Função para excluir tarefas
 function ExcluirTarefa(indice) {
     tarefas.splice(indice, 1);
@@ -500,6 +501,50 @@ function AtualizarEstatisticasCategoria() {
             `;
         }
     }
+}
+
+function AtualizarAlertasVencimento() {
+    let painel = document.getElementById("alertasVencimento");
+
+    let atrasadas = 0;
+    let vencemHoje = 0;
+    let noPrazo = 0;
+
+    // Obter a data atual
+    let hoje = new Date();
+
+    let ano = hoje.getFullYear();
+    let mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    let dia = String(hoje.getDate()).padStart(2, "0");
+
+    let dataHoje = ano + "-" + mes + "-" + dia;
+
+    // Percorrer todas as tarefas
+    for (let tarefa of tarefas) {
+
+        // Ignorar tarefas concluídas ou sem vencimento
+        if (tarefa.concluida || !tarefa.dataVencimento) {
+            continue;
+        }
+        if (tarefa.dataVencimento < dataHoje) {
+            atrasadas++;
+        } else if (tarefa.dataVencimento === dataHoje) {
+            vencemHoje++;
+        } else {
+            noPrazo++;
+        }
+    }
+
+    // Exibir os alertas
+    painel.innerHTML = `
+        <div class="quadro-alertas">
+            <h3>🔔 Alertas de Vencimento</h3>
+
+            <p>🔴 Atrasadas: ${atrasadas}</p>
+            <p>🟡 Vencem hoje: ${vencemHoje}</p>
+            <p>🟢 Dentro do prazo: ${noPrazo}</p>
+        </div>
+    `;
 }
 
 /* Carrega as tarefas ao abrir a página */
